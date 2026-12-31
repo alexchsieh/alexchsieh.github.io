@@ -128,6 +128,11 @@ def summarize(player, team, games):
         "ppg_last5": round(ppg5, 1), "ppg_last10": round(ppg10, 1),
         "ppg_season": round(ppg_season, 1),
         "pts_last10": [int(p) for p in pts10],
+        # compact history for client-side realtime recompute:
+        # [date, pts, min, fgm, fga, fta, to] most recent first
+        "hist": [[x["date"], int(x["pts"]), int(x["min"]), int(x["fgm"]),
+                  int(x["fga"]), int(x["fta"]), int(x["to"])] for x in last10],
+        "last_game_date": last10[0]["date"] if last10 else "",
         "min_last10": round(min10, 1), "opp_per_game": round(opp10, 1),
         "fga_per_game": round(fga10, 1), "fgm_per_game": round(fgm10, 1),
         "fg_pct": round(fg_pct, 3), "ts_pct": round(ts_pct, 3),
