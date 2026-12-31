@@ -6,8 +6,10 @@ Grades only — this site places no bets.
 
 ## How it works
 
-- `index.html` — static page, no build step. Loads `data.json`, renders one table
-  (search + team/grade filter, click a column to sort).
+- `index.html` — static page, no build step. Loads `data.json` (nightly base pool),
+  then every 60s fetches ESPN scoreboard + box scores in the browser (no key/token),
+  overlays tonight, recomputes L5/L10/score/grade and re-ranks live. Falls back to
+  the nightly base if the live feed fails.
 - `scripts/update_data.py` — free, no API key. Pulls ESPN public APIs
   (teams → rosters → player gamelogs), picks each team's top 5 scorers by
   **last-10-games PPG** (min 5 games played), computes the stats, writes `data.json`.
